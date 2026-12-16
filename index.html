@@ -75,10 +75,11 @@
 <header style="position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line);">
   <nav style="max-width:1200px;margin:0 auto;padding:12px clamp(18px,4vw,40px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;">
     <a href="#top" style="flex:1 1 auto;display:flex;align-items:baseline;gap:8px;font-weight:800;font-size:19px;letter-spacing:-0.03em;">Elías Armas <span style="font:500 12px 'JetBrains Mono',monospace;color:var(--muted);letter-spacing:0;">· desarrollador web</span></a>
-    <div style="display:flex;gap:20px;font:500 13px 'JetBrains Mono',monospace;color:var(--muted);">
+    <div class="nav-links">
       <a href="#servicios" class="h1">Servicios</a>
       <a href="#artistas" class="h2">Artistas</a>
       <a href="#sobre-mi" class="h2">Sobre mí</a>
+      <a href="#equipo" class="h2">Equipo</a>
       <a href="#caso" class="h3">Caso real</a>
       <a href="https://www.instagram.com/eliasarmas.dev/" target="_blank" rel="noopener" class="h35">Instagram</a>
       <a href="https://www.facebook.com/eliasarmas.dev" target="_blank" rel="noopener" class="h36">Facebook</a>
@@ -900,6 +901,42 @@
   </div>
 </section>
 
+<section id="equipo" aria-labelledby="equipo-titulo">
+  <div class="team-inner">
+    <h2 id="equipo-titulo">Equipo</h2>
+    <div class="team-grid">
+      <article class="team-member">
+        <div class="team-member-heading">
+          <div>
+            <p class="team-role">CEO y propietario</p>
+            <h3>Elías Armas</h3>
+          </div>
+          <img src="img/elias-armas.webp" width="320" height="314" alt="" loading="lazy" decoding="async">
+        </div>
+        <p>Ingeniero en Informática. Ha liderado desarrollo y seguridad en Galletas Naty’s y trabajado en front-end y email marketing en Meat Code (Chile).</p>
+        <div class="team-links">
+          <a href="tel:+34604106763" aria-label="Llamar a Elías al +34 604 106 763">+34 604 106 763</a>
+          <a href="https://www.linkedin.com/in/el%C3%ADas-armas-693068298/" target="_blank" rel="noopener" aria-label="LinkedIn de Elías Armas">LinkedIn</a>
+        </div>
+      </article>
+      <article class="team-member">
+        <div class="team-member-heading">
+          <div>
+            <p class="team-role">Directora ejecutiva</p>
+            <h3>Oriana Armas</h3>
+          </div>
+          <img src="img/oriana-armas.webp" width="320" height="320" alt="" loading="lazy" decoding="async">
+        </div>
+        <p>Ingeniera en Informática. Experta en CRM y posicionamiento web, con experiencia en pruebas de software para UC CHRISTUS (Chile) e Iberia (España).</p>
+        <div class="team-links">
+          <a href="tel:+34655992776" aria-label="Llamar a Oriana al +34 655 992 776">+34 655 992 776</a>
+          <a href="https://www.linkedin.com/in/oriana-armas-14479a289" target="_blank" rel="noopener" aria-label="LinkedIn de Oriana Armas">LinkedIn</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="caso" style="background:var(--dark);color:#F3F0E8;">
   <div style="max-width:1200px;margin:0 auto;padding:clamp(64px,9vw,120px) clamp(18px,4vw,40px);display:flex;flex-direction:column;gap:clamp(32px,5vw,56px);">
     <div style="display:flex;flex-direction:column;gap:16px;max-width:880px;">
@@ -913,7 +950,18 @@
       <div style="padding:22px 20px 22px 0;border-bottom:1px solid rgba(243,240,232,.16);"><div style="font:700 13px 'JetBrains Mono',monospace;color:#C8F03C;">03</div><div style="font-size:21px;font-weight:800;letter-spacing:-0.02em;margin-top:10px;">Seguro desde el diseño</div><div style="font-size:15px;color:#A9AB9F;margin-top:6px;line-height:1.45;">Protección contra inyección SQL.</div></div>
       <div style="padding:22px 20px 22px 0;border-bottom:1px solid rgba(243,240,232,.16);"><div style="font:700 13px 'JetBrains Mono',monospace;color:#C8F03C;">04</div><div style="font-size:21px;font-weight:800;letter-spacing:-0.02em;margin-top:10px;">Fácil de usar en celular</div><div style="font-size:15px;color:#A9AB9F;margin-top:6px;line-height:1.45;">Pensado para el día a día.</div></div>
     </div>
-    <div style="position:relative;overflow:hidden;border-radius:20px;border:1px solid rgba(243,240,232,.16);box-shadow:0 40px 80px -30px rgba(0,0,0,.6);background:#1C1D17;"><img src="img/natys-dashboard.png" width="1342" height="597" alt="Dashboard del sistema de gestión de Galletas Naty's" loading="lazy" decoding="async" style="width:100%;height:auto;"></div>
+    <div class="video-player" data-video-player>
+      <video class="media-video" src="img/natys-sistema.webm" width="1920" height="984" muted loop playsinline preload="metadata" poster="img/natys-dashboard.png" aria-label="Demostración del sistema de gestión de Galletas Naty's"></video>
+      <div class="media-controls" aria-label="Controles del video">
+        <button class="media-button media-play" type="button" aria-label="Reproducir video" aria-pressed="false"><span aria-hidden="true">▶</span></button>
+        <span class="media-time media-current">0:00</span>
+        <input class="media-progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Avanzar o retroceder el video">
+        <span class="media-time media-duration">0:00</span>
+        <button class="media-button media-mute" type="button" aria-label="Activar sonido" aria-pressed="false"><span aria-hidden="true">🔇</span></button>
+        <input class="media-volume" type="range" min="0" max="1" value="0" step="0.05" aria-label="Volumen">
+        <button class="media-button media-fullscreen" type="button" aria-label="Ver en pantalla completa"><span aria-hidden="true">⛶</span></button>
+      </div>
+    </div>
     <a href="https://wa.me/34604106763?text=Hola%20El%C3%ADas%2C%20quiero%20un%20sistema%20como%20el%20de%20Galletas%20Naty%27s" target="_blank" rel="noopener" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;background:#C8F03C;color:#13140F;font-weight:700;font-size:17px;" class="h28">Quiero algo así para mi negocio →</a>
   </div>
 </section>
