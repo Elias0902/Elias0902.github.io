@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 176" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Reparación y optimización</title>
+  <desc id="desc">Una página lenta y con un error se transforma en una página que responde bien.</desc>
+  <rect width="360" height="176" fill="#E9E6DA"/>
+  <g font-family="Arial, sans-serif" fill="#13140F">
+    <text x="22" y="24" font-size="11" font-weight="700" letter-spacing=".6">ANTES</text>
+    <text x="194" y="24" font-size="11" font-weight="700" letter-spacing=".6">MEJORADO</text>
+    <rect x="17" y="34" width="150" height="122" rx="10" fill="#FBFAF5" stroke="#C9C6BA"/>
+    <rect x="193" y="34" width="150" height="122" rx="10" fill="#FBFAF5" stroke="#13140F"/>
+    <path d="M17 54h150M193 54h150" stroke="#D6D3C6"/>
+    <g fill="#BDBCAF">
+      <circle cx="27" cy="44" r="2.5"/><circle cx="35" cy="44" r="2.5"/><circle cx="43" cy="44" r="2.5"/>
+      <circle cx="203" cy="44" r="2.5"/><circle cx="211" cy="44" r="2.5"/><circle cx="219" cy="44" r="2.5"/>
+    </g>
+    <rect x="50" y="41" width="106" height="6" rx="3" fill="#E9E6DA"/>
+    <rect x="226" y="41" width="106" height="6" rx="3" fill="#E9E6DA"/>
+    <circle cx="92" cy="86" r="18" fill="#E4DFD2"/>
+    <circle cx="92" cy="86" r="12" stroke="#727568" stroke-width="1.6"/>
+    <path d="M92 79v7l4 3" stroke="#727568" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="53" y="112" width="78" height="7" rx="3.5" fill="#D7D4C9"/>
+    <rect x="68" y="126" width="48" height="6" rx="3" fill="#E9E6DA"/>
+    <text x="92" y="145" text-anchor="middle" font-size="12" fill="#5D6055">Página lenta</text>
+    <circle cx="268" cy="86" r="18" fill="#C8F03C"/>
+    <path d="m259 86 6 6 12-13" stroke="#13140F" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="229" y="112" width="78" height="7" rx="3.5" fill="#C8F03C"/>
+    <rect x="244" y="126" width="48" height="6" rx="3" fill="#D7D4C9"/>
+    <text x="268" y="145" text-anchor="middle" font-size="12" font-weight="700">Más rápida</text>
+    <circle cx="180" cy="95" r="17" fill="#13140F"/>
+    <path d="M172 95h15m-6-6 6 6-6 6" stroke="#C8F03C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

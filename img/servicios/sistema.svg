@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 176" role="img" aria-labelledby="titulo">
+  <title id="titulo">Ejemplo de panel de gestión de ventas e inventario con base de datos</title>
+  <rect width="360" height="176" rx="16" fill="#E9E6DA"/>
+  <rect x="25" y="18" width="288" height="145" rx="11" fill="#D4D0C3"/>
+  <rect x="21" y="14" width="288" height="145" rx="11" fill="#FBFAF5" stroke="#13140F" stroke-width="1.5"/>
+  <path d="M32 14h67v145H32a11 11 0 0 1-11-11V25a11 11 0 0 1 11-11Z" fill="#13140F"/>
+  <g font-family="Arial, sans-serif" font-size="11.5">
+    <text x="34" y="35" font-weight="700" fill="#C8F03C">GESTIÓN</text>
+    <rect x="31" y="47" width="58" height="22" rx="6" fill="#C8F03C"/>
+    <text x="41" y="61.5" font-weight="700" fill="#13140F">Panel</text>
+    <text x="34" y="85" fill="#FBFAF5">Ventas</text>
+    <text x="34" y="104" fill="#FBFAF5">Stock</text>
+    <text x="34" y="123" fill="#FBFAF5">Reportes</text>
+  </g>
+  <text x="112" y="35" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#13140F">Panel de gestión</text>
+  <g fill="#E9E6DA" stroke="#D4D0C3">
+    <rect x="112" y="46" width="86" height="40" rx="6"/>
+    <rect x="207" y="46" width="89" height="40" rx="6"/>
+    <rect x="112" y="95" width="184" height="51" rx="6"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#13140F">
+    <text x="121" y="62">Ventas</text>
+    <text x="216" y="62">Inventario</text>
+    <text x="121" y="111">Reportes</text>
+  </g>
+  <g fill="none" stroke="#13140F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M122 76h8l8-6 9 5 11-8h10m-5 0h5v5"/>
+    <rect x="217" y="69" width="11" height="10" rx="1"/><rect x="229" y="69" width="11" height="10" rx="1"/><rect x="241" y="69" width="11" height="10" rx="1"/>
+  </g>
+  <path d="M123 136h163" stroke="#B5B2A6" stroke-width="1"/>
+  <g fill="#C8F03C" stroke="#13140F" stroke-width=".8">
+    <rect x="126" y="124" width="16" height="12" rx="2"/>
+    <rect x="148" y="119" width="16" height="17" rx="2"/>
+    <rect x="170" y="122" width="16" height="14" rx="2"/>
+    <rect x="192" y="115" width="16" height="21" rx="2"/>
+    <rect x="214" y="117" width="16" height="19" rx="2"/>
+    <rect x="236" y="111" width="16" height="25" rx="2"/>
+  </g>
+  <rect x="268" y="89" width="78" height="69" rx="9" fill="#FBFAF5" stroke="#13140F" stroke-width="1.5"/>
+  <g stroke="#13140F" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M293 105v27c0 5 7 9 15 9s15-4 15-9v-27" fill="#C8F03C"/>
+    <path d="M293 114c0 5 7 9 15 9s15-4 15-9m-30 9c0 5 7 9 15 9s15-4 15-9" fill="none"/>
+    <ellipse cx="308" cy="105" rx="15" ry="8" fill="#C8F03C"/>
+  </g>
+  <text x="307" y="150" fill="#13140F" font-family="Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle">Base de datos</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 176" fill="none">
+  <title>Un cliente recibe respuesta automática de un asistente virtual</title>
+  <rect width="360" height="176" rx="16" fill="#E9E6DA"/>
+  <g font-family="system-ui, sans-serif" fill="#13140F">
+    <rect x="24" y="17" width="316" height="145" rx="11" fill="#13140F" opacity=".09"/>
+    <rect x="20" y="12" width="320" height="145" rx="11" fill="#FBFAF5" stroke="#13140F" stroke-width="1.5"/>
+    <path d="M20 23a11 11 0 0 1 11-11h298a11 11 0 0 1 11 11v22H20V23Z" fill="#13140F"/>
+    <circle cx="42" cy="28.5" r="11" fill="#C8F03C"/>
+    <rect x="36.5" y="24.5" width="11" height="9" rx="3" fill="#13140F"/>
+    <path d="M42 24v-3" stroke="#13140F" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="40" cy="28.5" r="1" fill="#C8F03C"/>
+    <circle cx="44" cy="28.5" r="1" fill="#C8F03C"/>
+    <text x="60" y="32" font-size="13" font-weight="750" fill="#FBFAF5">Asistente virtual</text>
+    <circle cx="286" cy="28.5" r="3.5" fill="#C8F03C"/>
+    <text x="296" y="32" font-size="10" font-weight="700" fill="#FBFAF5">24/7</text>
+    <circle cx="40" cy="72" r="10" fill="#E9E6DA"/>
+    <circle cx="40" cy="69" r="3.4" fill="#727568"/>
+    <path d="M33.5 78c.5-3.1 3.1-4.8 6.5-4.8s6 1.7 6.5 4.8" fill="#727568"/>
+    <path d="M61 55h143a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H61a8 8 0 0 1-8-8v-5l-5-5 5-4a8 8 0 0 1 8-8Z" fill="#E9E6DA"/>
+    <text x="64" y="74" font-size="13" font-weight="600">¿Tienen citas hoy?</text>
+    <path d="M154 93h145a8 8 0 0 1 8 8l5 5-5 5v17a8 8 0 0 1-8 8H154a8 8 0 0 1-8-8v-27a8 8 0 0 1 8-8Z" fill="#C8F03C"/>
+    <text x="158" y="111" font-size="13" font-weight="700">¡Sí! Elige un horario.</text>
+    <text x="158" y="126" font-size="10" font-weight="600">Respuesta automática</text>
+    <circle cx="324" cy="106" r="10" fill="#13140F"/>
+    <rect x="318.5" y="102" width="11" height="9" rx="3" fill="#C8F03C"/>
+    <path d="M324 102v-3" stroke="#C8F03C" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="322" cy="106" r="1" fill="#13140F"/>
+    <circle cx="326" cy="106" r="1" fill="#13140F"/>
+    <rect x="40" y="139" width="82" height="4" rx="2" fill="#E9E6DA"/>
+    <circle cx="130" cy="141" r="3" fill="#C8F03C"/>
+  </g>
+</svg>
