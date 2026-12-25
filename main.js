@@ -1,4 +1,68 @@
 (() => {
+  const deadline = document.getElementById('promo-deadline');
+  if (!deadline) return;
+
+  const endsAt = Date.parse(deadline.dateTime);
+  if (!Number.isFinite(endsAt) || Date.now() >= endsAt) return;
+
+  const defaultPromo = document.getElementById('promo-default');
+  const offer = document.getElementById('promo-offer');
+  const clock = document.getElementById('promo-clock');
+  const link = document.getElementById('promo-link');
+  const dialog = document.getElementById('promo-dialog');
+  const values = dialog.querySelectorAll('[data-promo-value]');
+  const seenKey = `ea-promo-seen:${deadline.dateTime}`;
+  let tick;
+
+  function updateCountdown() {
+    window.clearTimeout(tick);
+    const remaining = endsAt - Date.now();
+    if (remaining <= 0) {
+      offer.hidden = true;
+      defaultPromo.hidden = false;
+      if (dialog.open) dialog.close();
+      document.removeEventListener('visibilitychange', updateCountdown);
+      window.removeEventListener('pageshow', updateCountdown);
+      return;
+    }
+
+    const seconds = Math.ceil(remaining / 1000);
+    const parts = [
+      Math.floor(seconds / 86400),
+      Math.floor(seconds / 3600) % 24,
+      Math.floor(seconds / 60) % 60,
+      seconds % 60,
+    ].map(value => String(value).padStart(2, '0'));
+    const [days, hours, minutes, secondsLeft] = parts;
+
+    clock.textContent = `${days}d · ${hours}h · ${minutes}min · ${secondsLeft}s`;
+    clock.setAttribute('aria-label', `${days} días, ${hours} horas, ${minutes} minutos y ${secondsLeft} segundos`);
+    values.forEach((element, index) => { element.textContent = parts[index]; });
+
+    tick = window.setTimeout(updateCountdown, remaining % 1000 || 1000);
+  }
+
+  defaultPromo.hidden = true;
+  offer.hidden = false;
+  document.addEventListener('visibilitychange', updateCountdown);
+  window.addEventListener('pageshow', updateCountdown);
+  updateCountdown();
+
+  if (offer.hidden || typeof dialog.showModal !== 'function') return;
+
+  let seen = false;
+  try { seen = sessionStorage.getItem(seenKey) === '1'; } catch {}
+  if (seen) return;
+
+  dialog.addEventListener('close', () => {
+    if (!offer.hidden && document.activeElement === document.body) link.focus({ preventScroll: true });
+  });
+  document.getElementById('promo-cta').addEventListener('click', () => dialog.close());
+  dialog.showModal();
+  try { sessionStorage.setItem(seenKey, '1'); } catch {}
+})();
+
+(() => {
   const showreel = document.getElementById('showreel');
   if (!showreel) return;
 
