@@ -92,6 +92,45 @@ img{display:block}
   .hero-ticker-track span[aria-hidden] { display: none; }
 }
 .promo:has(.promo-offer:not([hidden])) { padding: 6px 14px; }
+.cookie-banner {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  left: 18px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 980px;
+  margin: auto;
+  padding: 18px 20px;
+  border: 1px solid rgba(243,240,232,.18);
+  border-radius: 18px;
+  background: #13140F;
+  color: #F3F0E8;
+  box-shadow: 0 16px 45px rgba(0,0,0,.28);
+}
+.cookie-banner strong { font-size: 17px; }
+.cookie-banner p { max-width: 610px; margin: 5px 0 0; color: #A9AB9F; font-size: 13px; line-height: 1.45; }
+.cookie-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; flex-shrink: 0; }
+.cookie-actions a, .cookie-reject, .cookie-accept { min-height: 38px; padding: 9px 13px; border-radius: 999px; font: 700 12px 'JetBrains Mono', monospace; cursor: pointer; }
+.cookie-actions a { color: #C8F03C; text-decoration: underline; text-underline-offset: 3px; }
+.cookie-reject { border: 1px solid rgba(243,240,232,.25); background: transparent; color: #F3F0E8; }
+.cookie-accept { border: 1px solid #C8F03C; background: #C8F03C; color: #13140F; }
+@media (max-width: 720px) {
+  .cookie-banner { display: block; bottom: 12px; padding: 16px; }
+  .cookie-actions { justify-content: flex-start; margin-top: 13px; }
+}
+.legal-page { min-height: 100vh; background: var(--bg); }
+.legal-shell { max-width: 820px; margin: 0 auto; padding: 40px clamp(18px, 5vw, 48px) 90px; }
+.legal-back { display: inline-block; margin-bottom: 64px; font: 700 13px 'JetBrains Mono', monospace; text-decoration: underline; text-decoration-color: var(--lime); text-underline-offset: 4px; }
+.legal-shell h1 { max-width: 720px; margin: 0; font-size: clamp(44px, 8vw, 82px); line-height: .95; letter-spacing: -.055em; }
+.legal-updated { margin: 18px 0 56px; color: var(--muted); font: 500 12px 'JetBrains Mono', monospace; }
+.legal-shell h2 { margin: 42px 0 10px; font-size: clamp(23px, 3vw, 30px); letter-spacing: -.03em; }
+.legal-shell p { margin: 0 0 16px; color: var(--muted); font-size: 17px; line-height: 1.65; }
+.legal-shell a:not(.legal-back) { color: var(--ink); text-decoration: underline; text-decoration-color: var(--lime); text-underline-offset: 3px; }
+.legal-contact { margin-top: 52px !important; padding-top: 24px; border-top: 1px solid var(--line); }
 .promo-offer:not([hidden]) {
   display: flex;
   flex-wrap: wrap;

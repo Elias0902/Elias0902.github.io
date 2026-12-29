@@ -202,3 +202,21 @@ document.querySelectorAll('img').forEach(img => {
   if (img.complete && img.naturalWidth === 0) hide(img);
   img.addEventListener('error', () => hide(img));
 });
+
+(() => {
+  const banner = document.getElementById('cookie-banner');
+  if (!banner) return;
+  const key = 'ea-cookie-consent-v1';
+  let consent = null;
+  try { consent = localStorage.getItem(key); } catch {}
+  const save = value => {
+    try { localStorage.setItem(key, value); } catch {}
+    banner.hidden = true;
+    if (typeof gtag === 'function') {
+      gtag('consent', 'update', { analytics_storage: value === 'accepted' ? 'granted' : 'denied' });
+    }
+  };
+  if (consent !== 'accepted' && consent !== 'rejected') banner.hidden = false;
+  document.getElementById('cookie-accept')?.addEventListener('click', () => save('accepted'));
+  document.getElementById('cookie-reject')?.addEventListener('click', () => save('rejected'));
+})();
