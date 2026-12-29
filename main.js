@@ -1,4 +1,20 @@
-(() => {
+(function initHeroTicker() {
+  const button = document.getElementById('hero-ticker-toggle');
+  const track = document.getElementById('hero-ticker-track');
+  if (!button || !track) return;
+  button.hidden = false;
+  track.classList.add('is-running');
+  button.addEventListener('click', () => {
+    const paused = button.getAttribute('aria-pressed') !== 'true';
+    button.setAttribute('aria-pressed', String(paused));
+    button.setAttribute('aria-label', paused ? 'Reanudar anuncio' : 'Pausar anuncio');
+    button.textContent = paused ? '▶' : 'Ⅱ';
+    track.classList.toggle('is-paused', paused);
+  });
+})();
+
+(async () => {
+  await window.eaIntroReady;
   const deadline = document.getElementById('promo-deadline');
   if (!deadline) return;
 

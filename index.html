@@ -73,6 +73,58 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="brand-loader" id="brand-loader" hidden role="status" aria-label="Cargando Elías Armas">
+  <img src="favicon.svg" width="160" height="160" alt="" fetchpriority="high">
+  <p class="brand-loader-message" id="brand-loader-message">Tu próximo cliente empieza aquí.</p>
+</div>
+<script>
+window.eaIntroReady = new Promise(resolve => {
+  const loader = document.getElementById('brand-loader');
+  const messages = [
+    'Tu próximo cliente empieza aquí.',
+    'Tecnología para vender más.',
+    'Construimos el futuro de tu negocio.',
+  ];
+  let messageIndex = Math.floor(Math.random() * messages.length);
+  try {
+    const previousIndex = messages.indexOf(localStorage.getItem('ea-loader-message'));
+    messageIndex = (previousIndex + 1) % messages.length;
+    localStorage.setItem('ea-loader-message', messages[messageIndex]);
+  } catch {}
+  document.getElementById('brand-loader-message').textContent = messages[messageIndex];
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const started = performance.now();
+  let returning = false;
+  let closing = false;
+  let timer;
+  try { returning = localStorage.getItem('ea-visited') === '1'; } catch {}
+  loader.hidden = false;
+
+  function finish() {
+    if (closing) return;
+    closing = true;
+    clearTimeout(timer);
+    window.removeEventListener('load', onLoad);
+    loader.classList.add('is-leaving');
+    setTimeout(() => {
+      loader.remove();
+      try { localStorage.setItem('ea-visited', '1'); } catch {}
+      resolve();
+    }, reducedMotion ? 0 : 150);
+  }
+  function onLoad() {
+    clearTimeout(timer);
+    timer = setTimeout(finish, Math.max(0, 350 - (performance.now() - started)));
+  }
+  if (returning || reducedMotion) {
+    timer = setTimeout(finish, reducedMotion ? 0 : 350);
+  } else {
+    window.addEventListener('load', onLoad, { once: true });
+    timer = setTimeout(finish, 1800);
+  }
+  window.addEventListener('pagehide', finish, { once: true });
+});
+</script>
 <div class="promo">
   <span id="promo-default">Consulta inicial gratis <span aria-hidden="true">·</span> Precio fijo antes de empezar</span>
   <div class="promo-offer" id="promo-offer" hidden>
@@ -103,13 +155,22 @@
   <div class="hero-copy">
     <span class="hero-status"><span aria-hidden="true">●</span> Aceptando proyectos</span>
     <h1>Más clientes, más ventas y <em>mejor control.</em></h1>
+    <div class="hero-ticker">
+      <div class="hero-ticker-window">
+        <div class="hero-ticker-track" id="hero-ticker-track">
+          <span>Webs que conectan <b aria-hidden="true">✦</b> Sistemas que simplifican <b aria-hidden="true">✦</b> Ideas que crecen <b aria-hidden="true">✦</b></span>
+          <span aria-hidden="true">Webs que conectan <b>✦</b> Sistemas que simplifican <b>✦</b> Ideas que crecen <b>✦</b></span>
+        </div>
+      </div>
+      <button class="hero-ticker-toggle" id="hero-ticker-toggle" type="button" aria-label="Pausar anuncio" aria-controls="hero-ticker-track" aria-pressed="false" hidden>Ⅱ</button>
+    </div>
     <p class="hero-description">Desarrollamos sitios web, aplicaciones y sistemas que ayudan a atraer clientes, automatizar procesos y tener el control de tus ventas, inventario y finanzas desde un solo lugar.</p>
     <div class="hero-actions">
       <a href="#servicios" style="display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;background:#C8F03C;color:#13140F;font-weight:700;font-size:17px;" class="h5">Explorar servicios <span aria-hidden="true">→</span></a>
       <a href="https://wa.me/34604106763?text=Hola%2C%20El%C3%ADas.%20Quiero%20cotizar%20una%20p%C3%A1gina%20web.%0AMi%20negocio%3A%20%0A%C2%BFQu%C3%A9%20necesito%3F%3A%20%0AFecha%20ideal%20de%20publicaci%C3%B3n%3A%20" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;height:54px;padding:0 26px;border-radius:999px;border:1.5px solid var(--ink);font-weight:700;font-size:17px;" class="h6">Cotizar mi página</a>
     </div>
     <ul class="hero-trust">
-      <li><strong>4+ años</strong><span>de experiencia desarrollando software</span></li>
+      <li><strong>7 años</strong><span>de experiencia desarrollando software</span></li>
       <li><strong>A medida</strong><span>precio definido antes de empezar</span></li>
     </ul>
   </div>
@@ -161,7 +222,7 @@
       <article class="service-card">
         <img class="service-preview" src="img/servicios/sitio-web.svg" width="360" height="176" loading="lazy" decoding="async" alt="Ejemplo de un sitio con distintas secciones, catálogo de productos y carrito de compras">
         <span class="service-type">Ventas en línea</span>
-        <h3>Sitio web y tienda online</h3>
+        <h3>Web corporativa y e-commerce</h3>
         <p>Un sitio con varias páginas para presentar tu empresa, mostrar tus productos y recibir pedidos por internet.</p>
         <ul class="commercial-list">
           <li>Web corporativa, catálogo o tienda digital</li>
@@ -197,7 +258,7 @@
       <article class="service-card">
         <img class="service-preview" src="img/servicios/android.svg" width="360" height="176" loading="lazy" decoding="async" alt="Ejemplo de una aplicación hecha para Android que se instala mediante un archivo APK">
         <span class="service-type">Aplicaciones móviles</span>
-        <h3>App Android (APK)</h3>
+        <h3>Aplicaciones móviles Android</h3>
         <p>Una aplicación hecha para celulares Android que se instala con un archivo APK. Ideal para tus clientes o tu equipo.</p>
         <ul class="commercial-list">
           <li>Aplicación Android a medida</li>
@@ -245,7 +306,7 @@
       <article class="service-card">
         <img class="service-preview" src="img/servicios/seo.svg" width="360" height="176" loading="lazy" decoding="async" alt="Una persona encuentra un negocio en los resultados de búsqueda y visita su sitio web">
         <span class="service-type">Crecimiento comercial</span>
-        <h3>SEO y captación de clientes</h3>
+        <h3>SEO y estrategia de posicionamiento</h3>
         <p>Facilitamos que encuentren tu negocio cuando buscan tus productos o servicios en internet y puedan contactarte.</p>
         <ul class="commercial-list">
           <li>Optimización para buscadores y búsquedas locales</li>
@@ -1192,6 +1253,45 @@
   </div>
 </section>
 
+<section id="servicios-adicionales" class="commercial-section" aria-labelledby="extras-titulo">
+  <div class="commercial-inner">
+    <header class="commercial-heading">
+      <div>
+        <span class="commercial-eyebrow">Más soluciones para tu empresa</span>
+        <h2 id="extras-titulo">Conectamos cada parte de <span class="commercial-highlight">tu negocio.</span></h2>
+      </div>
+      <p>Desde la experiencia de tus usuarios hasta las herramientas que usa tu equipo cada día.</p>
+    </header>
+    <div class="service-catalog additional-services">
+      <article class="service-card">
+        <h3>Soporte y mantenimiento web</h3>
+        <p>Mantenemos tu sitio al día con actualizaciones, respaldos, corrección de errores y seguimiento de su funcionamiento.</p>
+      </article>
+      <article class="service-card">
+        <h3>SaaS y plataformas a medida</h3>
+        <p>Desarrollamos plataformas con usuarios, roles y suscripciones, adaptadas a los procesos y al modelo de tu negocio.</p>
+      </article>
+      <article class="service-card">
+        <h3>Plataformas intranet</h3>
+        <p>Un espacio privado para que tu equipo comparta documentos, gestione solicitudes y centralice la información interna.</p>
+      </article>
+      <article class="service-card">
+        <h3>Integraciones con sistemas externos</h3>
+        <p>Conectamos tu web con CRM, pagos, inventario y otras herramientas mediante APIs para automatizar el intercambio de datos.</p>
+      </article>
+      <article class="service-card">
+        <h3>Diseño web, research y UX/UI</h3>
+        <p>Investigamos las necesidades de tus usuarios y diseñamos recorridos, prototipos e interfaces fáciles de usar.</p>
+      </article>
+      <article class="service-card">
+        <h3>Estrategia de email marketing</h3>
+        <p>Diseñamos campañas, segmentamos audiencias y automatizamos correos de bienvenida y seguimiento, con medición de resultados.</p>
+      </article>
+    </div>
+    <a class="service-link additional-services-contact" href="https://wa.me/34604106763?text=Hola%20El%C3%ADas%2C%20quiero%20cotizar%20una%20soluci%C3%B3n%20para%20mi%20empresa" target="_blank" rel="noopener">Hablemos de lo que necesitas <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
 <section id="proceso" style="max-width:1200px;margin:0 auto;padding:clamp(64px,9vw,120px) clamp(18px,4vw,40px);">
   <div style="display:flex;flex-direction:column;gap:16px;max-width:820px;margin-bottom:clamp(32px,5vw,56px);">
     <span style="font:500 13px 'JetBrains Mono',monospace;color:var(--muted);">// Cómo trabajamos</span>
@@ -1204,6 +1304,12 @@
     <li style="display:flex;flex-direction:column;gap:12px;padding:24px;border:1px solid var(--line);border-radius:22px;background:var(--card);"><span style="width:44px;height:44px;border-radius:999px;border:1.5px solid var(--ink);display:grid;place-items:center;font:700 14px 'JetBrains Mono',monospace;">04</span><div style="font-size:24px;font-weight:800;letter-spacing:-0.03em;">Entregamos</div><div style="font-size:15px;color:var(--muted);line-height:1.45;">Publicamos, te enseñamos a usarlo y acordamos el soporte.</div></li>
   </ol>
 </section>
+
+<aside class="project-workflow" aria-labelledby="workflow-title">
+  <h2 id="workflow-title">Nos adaptamos a la forma de trabajar de tu equipo.</h2>
+  <p>Si tu proyecto lo necesita, podemos acordar un trabajo por sprints, con objetivos definidos, entregas parciales y revisiones al finalizar cada etapa.</p>
+  <p>También podemos coordinar la comunicación en Slack y el seguimiento de tareas en Trello o Jira. Elegimos contigo las herramientas, la frecuencia de las reuniones y el alcance de cada entrega antes de comenzar.</p>
+</aside>
 
 <section id="faq" style="border-top:1px solid var(--line);">
   <div style="max-width:1200px;margin:0 auto;padding:clamp(64px,9vw,120px) clamp(18px,4vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(28px,5vw,72px);align-items:start;">
