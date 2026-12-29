@@ -111,8 +111,10 @@ img{display:block}
   color: #F3F0E8;
   box-shadow: 0 16px 45px rgba(0,0,0,.28);
 }
+.cookie-banner[hidden] { display: none; }
 .cookie-banner strong { font-size: 17px; }
 .cookie-banner p { max-width: 610px; margin: 5px 0 0; color: #A9AB9F; font-size: 13px; line-height: 1.45; }
+.cookie-banner .cookie-error { color: #FFD6D6; }
 .cookie-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; flex-shrink: 0; }
 .cookie-actions a, .cookie-reject, .cookie-accept { min-height: 38px; padding: 9px 13px; border-radius: 999px; font: 700 12px 'JetBrains Mono', monospace; cursor: pointer; }
 .cookie-actions a { color: #C8F03C; text-decoration: underline; text-underline-offset: 3px; }

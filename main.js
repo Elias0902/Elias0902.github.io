@@ -208,15 +208,37 @@ document.querySelectorAll('img').forEach(img => {
   const banner = document.getElementById('cookie-banner');
   if (!banner) return;
   const key = 'ea-cookie-consent-v1';
+  const errorMessage = document.getElementById('cookie-error');
   let consent = null;
-  try { consent = localStorage.getItem(key); } catch {}
-  const save = value => {
-    try { localStorage.setItem(key, value); } catch {}
-    banner.hidden = true;
-    if (typeof gtag === 'function') {
-      gtag('consent', 'update', { analytics_storage: value === 'accepted' ? 'granted' : 'denied' });
-    }
+  let analyticsLoaded = false;
+  const showStorageError = error => {
+    console.error('No se pudo guardar la decisión de cookies.', error);
+    if (!errorMessage) return;
+    errorMessage.textContent = 'No pudimos guardar tu decisión en este navegador. Revisa la configuración de almacenamiento e inténtalo de nuevo.';
+    errorMessage.hidden = false;
   };
+  try { consent = localStorage.getItem(key); } catch (error) { showStorageError(error); }
+  const loadAnalytics = () => {
+    if (analyticsLoaded) return;
+    analyticsLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', 'G-W7C3LJLS1P');
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-W7C3LJLS1P';
+    document.head.appendChild(script);
+  };
+  const save = value => {
+    try { localStorage.setItem(key, value); } catch (error) {
+      showStorageError(error);
+      return;
+    }
+    banner.hidden = true;
+    if (value === 'accepted') loadAnalytics();
+  };
+  if (consent === 'accepted') loadAnalytics();
   if (consent !== 'accepted' && consent !== 'rejected') banner.hidden = false;
   document.getElementById('cookie-accept')?.addEventListener('click', () => save('accepted'));
   document.getElementById('cookie-reject')?.addEventListener('click', () => save('rejected'));
