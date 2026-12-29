@@ -184,9 +184,10 @@ document.querySelectorAll('[data-video-player]').forEach(player => {
 const WHATSAPP = '34604106763';
 document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a => { a.href = a.href.replace(/wa\.me\/\d+/, 'wa.me/' + WHATSAPP); });
 const root = document.documentElement;
-const saved = localStorage.getItem('ea-theme');
+let saved = null;
+try { saved = localStorage.getItem('ea-theme'); } catch {}
 const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-if (dark) root.setAttribute('data-theme', 'dark');
+if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
 const btn = document.getElementById('themeToggle');
 if (btn) btn.addEventListener('click', () => {
   const isDark = root.getAttribute('data-theme') === 'dark';
